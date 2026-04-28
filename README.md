@@ -173,3 +173,4 @@ vercel.json                               cron schedule
 ## License
 
 Do whatever you want with it. Attribution appreciated but not required.
+# daily.exec
