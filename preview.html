@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>daily.exec — preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f6f5f0; --bg-elev: #ffffff; --fg: #1a1a1a; --fg-dim: #5a5a5a;
+    --fg-faint: #9a978f; --rule: #d8d4c8; --accent: #b35900;
+    --accent-soft: #f0e6d2; --link: #1a1a1a; --link-hover: #b35900;
+    --selection: #ffe8a8;
+  }
+  [data-theme="dark"] {
+    --bg: #0e0f10; --bg-elev: #15171a; --fg: #e8e6df; --fg-dim: #9a9890;
+    --fg-faint: #5a584f; --rule: #26282c; --accent: #f5b73b;
+    --accent-soft: #2a2418; --link: #e8e6df; --link-hover: #f5b73b;
+    --selection: #3a3320;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color: var(--fg);
+    font-family: "JetBrains Mono", "SF Mono", "Menlo", ui-monospace, monospace;
+    font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  body { min-height: 100vh; background: var(--bg); transition: background .15s, color .15s; }
+  ::selection { background: var(--selection); color: var(--fg); }
+  a { color: var(--link); text-decoration: underline; text-decoration-color: var(--rule);
+    text-underline-offset: 3px; transition: color .1s, text-decoration-color .1s; }
+  a:hover { color: var(--link-hover); text-decoration-color: var(--link-hover); }
+  button { font-family: inherit; font-size: inherit; background: none;
+    border: 1px solid var(--rule); color: var(--fg); padding: 4px 10px;
+    cursor: pointer; transition: all .1s; font-size: 13px; }
+  button:hover { border-color: var(--fg); color: var(--accent); }
+  .container { max-width: 720px; margin: 0 auto; padding: 32px 24px 96px; }
+  @media (max-width: 600px) { .container { padding: 24px 16px 64px; } html { font-size: 14px; } }
+  .site-header { display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; margin-bottom: 8px; }
+  .site-title { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+  .site-title .blink { color: var(--accent); animation: blink 1.2s steps(2,start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
+  .header-actions { display: flex; gap: 8px; }
+  .subtitle { color: var(--fg-dim); font-size: 13px; margin-bottom: 24px; }
+  .subtitle .sep { color: var(--fg-faint); margin: 0 8px; }
+  .rule { border: 0; border-top: 1px solid var(--rule); margin: 24px 0; }
+  .rule-thick { border-top: 1px solid var(--fg-dim); }
+  .story { padding: 8px 0 24px; }
+  .story-meta { display: flex; align-items: center; gap: 8px; font-size: 12px;
+    color: var(--fg-dim); text-transform: lowercase; letter-spacing: .04em;
+    margin-bottom: 12px; }
+  .story-num { color: var(--accent); font-weight: 600; }
+  .story-tag { background: var(--accent-soft); color: var(--accent);
+    padding: 1px 6px; font-size: 11px; border-radius: 2px; }
+  .story-title { font-size: 22px; font-weight: 600; letter-spacing: -.02em;
+    line-height: 1.25; margin-bottom: 14px; }
+  .story-body { font-size: 14.5px; line-height: 1.7; margin-bottom: 14px; }
+  .story-source { display: flex; justify-content: space-between; font-size: 12px;
+    color: var(--fg-dim); }
+  .story-source a { color: var(--fg-dim); }
+  .story-source a:hover { color: var(--accent); }
+  .notify-panel { border: 1px solid var(--rule); padding: 16px; margin: 32px 0;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; }
+  .notify-panel .copy { font-size: 13px; color: var(--fg-dim); flex: 1 1 240px; }
+  .notify-panel .copy strong { color: var(--fg); font-weight: 600; }
+  .footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule);
+    font-size: 12px; color: var(--fg-faint); display: flex;
+    justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .footer a { color: var(--fg-faint); }
+  select { font-family: inherit; font-size: inherit; background: transparent;
+    border: 1px solid var(--rule); color: var(--fg); padding: 1px 4px; }
+</style>
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem('theme');
+      var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', stored || system);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<main class="container">
+  <header class="site-header">
+    <div class="site-title">daily<span class="blink">.</span>exec</div>
+    <div class="header-actions">
+      <button id="theme-toggle">[ dark ]</button>
+    </div>
+  </header>
+
+  <div class="subtitle">
+    mon, 27 apr 26<span class="sep">·</span>top 5 in tech<span class="sep">·</span>summarized by claude
+  </div>
+
+  <hr class="rule rule-thick" />
+
+  <article class="story">
+    <div class="story-meta">
+      <span class="story-num">01</span><span>·</span><span class="story-tag">ai</span>
+    </div>
+    <h2 class="story-title">Anthropic releases Claude Opus 4.6 with extended agentic reasoning</h2>
+    <p class="story-body">Anthropic shipped Claude Opus 4.6 today, claiming step-change improvements on long-running agentic tasks — particularly software engineering benchmarks where the new model matches or exceeds GPT-5 on SWE-bench Verified. The release adds a 500K-token context window and a "deliberate mode" that lets the model spend up to 30 minutes reasoning before answering. Pricing holds steady at $15/$75 per million input/output tokens, undercutting OpenAI's flagship by ~20%. For developers, the headline is reliability: Anthropic reports a 40% reduction in tool-call errors during multi-step workflows. The model is available immediately via API and Claude.ai, with AWS Bedrock and Google Vertex following next week. Watch for OpenAI's response — GPT-5.5 is rumored for May — and whether enterprise buyers consolidate on Anthropic given the price gap.</p>
+    <div class="story-source">
+      <a href="#">→ techcrunch.com</a><span>2h ago</span>
+    </div>
+  </article>
+
+  <hr class="rule" />
+
+  <article class="story">
+    <div class="story-meta">
+      <span class="story-num">02</span><span>·</span><span class="story-tag">startups</span>
+    </div>
+    <h2 class="story-title">Perplexity raises $1.2B at $20B valuation as enterprise traction accelerates</h2>
+    <p class="story-body">Perplexity closed a $1.2 billion Series E led by IVP and Nvidia, valuing the AI search startup at $20 billion — triple its valuation from nine months ago. The round is the largest in the AI-search category to date and signals investor conviction that Google's grip on search query economics is genuinely loosening. Internal numbers reviewed by The Information show Perplexity hit a $200M ARR run rate in March, with enterprise contributing 35% (up from under 10% last year). New funds will go toward Comet, the company's agentic browser, and further expansion of its in-house search index. The bear case: query costs remain expensive and Google's AI Overviews are now showing up in 60% of US searches. Watch whether Perplexity files for IPO in 2027 as some investors are reportedly pushing.</p>
+    <div class="story-source">
+      <a href="#">→ theinformation.com</a><span>5h ago</span>
+    </div>
+  </article>
+
+  <hr class="rule" />
+
+  <article class="story">
+    <div class="story-meta">
+      <span class="story-num">03</span><span>·</span><span class="story-tag">big-tech</span>
+    </div>
+    <h2 class="story-title">Apple opens Vision Pro to third-party AI assistants in iOS 19 beta</h2>
+    <p class="story-body">Apple quietly published a developer beta of visionOS 3 that, for the first time, lets third-party AI assistants — including ChatGPT, Claude, and Gemini — handle voice queries through the Vision Pro's spatial interface. The change comes after EU pressure under the Digital Markets Act and a stalled Siri overhaul that has kept the in-house assistant feeling outdated. Developers get access to a new SpatialIntent API that surfaces user gaze, gesture, and scene context to assistants with explicit consent. Vision Pro hardware sales remain weak — under 500K units shipped lifetime — but Apple is betting the platform's longevity depends on letting better assistants in rather than waiting for Siri to catch up. Watch for an OpenAI partnership announcement at WWDC in June and whether this signals broader Siri retirement.</p>
+    <div class="story-source">
+      <a href="#">→ theverge.com</a><span>7h ago</span>
+    </div>
+  </article>
+
+  <hr class="rule" />
+
+  <article class="story">
+    <div class="story-meta">
+      <span class="story-num">04</span><span>·</span><span class="story-tag">ai</span>
+    </div>
+    <h2 class="story-title">Mistral open-sources 70B reasoning model under permissive Apache 2.0 license</h2>
+    <p class="story-body">Mistral AI released Magistral-70B, a reasoning-focused open-weights model that posts competitive scores on MATH and GPQA against closed models several times its size. The Apache 2.0 license — unusually permissive for a model this capable — lets enterprises fine-tune and self-host without the redistribution restrictions Meta places on Llama. Early benchmarks from independent labs put Magistral-70B within 5 points of Claude Sonnet 4 on AIME 2025 while requiring roughly 1/8th the inference cost when run on H100 clusters. The release accelerates a broader shift: most new enterprise AI deployments in Europe are now planning open-weights primary stacks, partly for sovereignty, partly for cost. Mistral's revenue mix continues shifting from API to support contracts. Watch whether US hyperscalers respond with looser Llama 5 licensing later this quarter.</p>
+    <div class="story-source">
+      <a href="#">→ venturebeat.com</a><span>9h ago</span>
+    </div>
+  </article>
+
+  <hr class="rule" />
+
+  <article class="story">
+    <div class="story-meta">
+      <span class="story-num">05</span><span>·</span><span class="story-tag">big-tech</span>
+    </div>
+    <h2 class="story-title">FTC sues to block Microsoft's $40B Databricks acquisition</h2>
+    <p class="story-body">The Federal Trade Commission filed suit Monday to block Microsoft's proposed $40 billion acquisition of Databricks, arguing the combined entity would control over 60% of the enterprise data and AI tooling market. It's the first major antitrust action under the new FTC chair and signals a continued willingness to challenge AI-era consolidation despite Microsoft's argument that customers can switch to Snowflake or Google BigQuery. Microsoft says it will fight the suit; Databricks declined to comment on whether breakup fees apply if the deal collapses. The market reaction was swift — Snowflake jumped 8% on the news, while Microsoft slipped 2%. The case will likely turn on how the court defines the relevant market: data warehousing alone, or the broader AI development stack. Watch the September preliminary injunction hearing and whether Databricks revisits IPO plans.</p>
+    <div class="story-source">
+      <a href="#">→ wsj.com</a><span>11h ago</span>
+    </div>
+  </article>
+
+  <div class="notify-panel">
+    <div class="copy">
+      <strong>get the digest on your phone.</strong> One push notification per day at
+      <select><option>07:00</option><option>08:00</option><option>09:00</option></select>
+      local. No email, no signup.
+    </div>
+    <button>[ enable ]</button>
+  </div>
+
+  <footer class="footer">
+    <span>daily.exec — ai · startups · big tech</span>
+    <span>preview mode · mock data</span>
+  </footer>
+</main>
+
+<script>
+  const btn = document.getElementById('theme-toggle');
+  function setLabel() {
+    const t = document.documentElement.getAttribute('data-theme') || 'light';
+    btn.textContent = t === 'dark' ? '[ light ]' : '[ dark ]';
+  }
+  setLabel();
+  btn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || 'light';
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    setLabel();
+  });
+</script>
+</body>
+</html>
